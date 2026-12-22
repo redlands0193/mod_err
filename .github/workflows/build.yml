@@ -1,0 +1,40 @@
+
+name: Build mod_err
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install Gradle 8.8
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.8'
+
+      - name: Extract project
+        run: unzip -q mod_err-0.1.0-source.zip
+
+      - name: Build Forge mod
+        working-directory: mod_err
+        run: gradle --no-daemon clean build
+
+      - name: Upload compiled mod
+        uses: actions/upload-artifact@v4
+        with:
+          name: mod_err-0.1.0
+          path: mod_err/build/libs/*.jar
+          if-no-files-found: error
