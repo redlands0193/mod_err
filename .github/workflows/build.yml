@@ -30,7 +30,7 @@ jobs:
 
       - name: Build Forge mod
         working-directory: mod_err
-        run: gradle --no-daemon clean build
+        run: gradle --no-daemon --info clean build
 
       - name: Upload compiled mod
         uses: actions/upload-artifact@v4
